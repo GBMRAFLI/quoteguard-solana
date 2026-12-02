@@ -12,7 +12,7 @@ It ships as three front ends over one core:
 | **Solana Agent Kit plugin** (`createQuoteGuardPlugin`) with a `guardedTrade` method that wraps the kit's own `trade` | Agent Kit agents |
 | **CLI** (`quoteguard check ...`) and a TypeScript library | scripts, CI, humans |
 
-**Demo video (1:52):** https://github.com/GBMRAFLI/quoteguard-solana/releases/download/v1.0.0/quoteguard-demo.mp4 (release page: https://github.com/GBMRAFLI/quoteguard-solana/releases/tag/v1.0.0)
+**Demo video (1:52):** https://youtu.be/LVAsdiwYZao (mp4 mirror: https://github.com/GBMRAFLI/quoteguard-solana/releases/download/v1.0.0/quoteguard-demo.mp4)
 
 ![ALLOW](docs/01-allow.png)
 ![BLOCK](docs/02-block.png)
