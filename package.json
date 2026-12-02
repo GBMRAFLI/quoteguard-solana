@@ -1,0 +1,36 @@
+{
+  "name": "quoteguard-solana",
+  "version": "0.1.0",
+  "description": "Pre-trade price check for Solana agents: compares a Jupiter swap quote with CoinGecko market prices and allows, warns or blocks. MCP server, CLI and Solana Agent Kit plugin.",
+  "type": "module",
+  "license": "MIT",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "quoteguard": "dist/cli.js",
+    "quoteguard-mcp": "dist/mcp.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    ".env.example"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "tsc -p tsconfig.json && tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "live": "node dist/cli.js check --in SOL --out USDC --amount 1",
+    "demo": "bash demo/demo.sh"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@solana/web3.js": "^1.99.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
