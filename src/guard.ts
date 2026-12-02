@@ -1,7 +1,7 @@
 import { PublicKey, VersionedTransaction } from "@solana/web3.js";
 import { CoinGecko, configFromEnv } from "./coingecko.js";
 import { Jupiter, jupiterConfigFromEnv } from "./jupiter.js";
-import { resolveMint, uiToRaw } from "./tokens.js";
+import { KNOWN_TOKENS, resolveMint, uiToRaw } from "./tokens.js";
 import { ATTRIBUTION, CheckReport, DEFAULT_POLICY, Policy, Reason, SwapParams, TokenPrice, Verdict } from "./types.js";
 
 export interface Deps {
@@ -153,7 +153,7 @@ export function formatReport(r: CheckReport): string {
   L.push(`VERDICT: ${r.verdict}   ${sym(r.input)} -> ${sym(r.output)}`);
   if (r.quote) L.push(`quote   : ${r.quote.inAmountUi} ${sym(r.input)} -> ${r.quote.outAmountUi} ${sym(r.output)}  via ${r.quote.route.join(" > ") || "n/a"}  (impact ${r.quote.priceImpactBps.toFixed(1)} bps)`);
   if (r.market?.fairOutUi !== undefined) L.push(`market  : ${sym(r.input)} $${r.market.inputUsd}  ${sym(r.output)} $${r.market.outputUsd}  => fair out ${r.market.fairOutUi.toPrecision(6)}  gap ${r.market.gapBps!.toFixed(1)} bps`);
-  for (const p of r.market?.prices ?? []) L.push(`source  : ${p.source} ${p.mint.slice(0, 6)}… $${p.usd}  ${p.url}`);
+  for (const p of r.market?.prices ?? []) L.push(`source  : ${p.source.replace("coingecko:", "CoinGecko ")} ${(sym({ mint: p.mint, symbol: Object.entries(KNOWN_TOKENS).find(([, v]) => v.mint === p.mint)?.[0] }))} $${p.usd}  ${p.url.replace("https://", "").replace(p.mint, p.mint.slice(0, 6) + "…")}`);
   for (const x of r.reasons) L.push(`${x.severity.toUpperCase().padEnd(5)} ${x.code}: ${x.message}`);
   L.push(r.attribution);
   return L.join("\n");
