@@ -12,6 +12,8 @@ It ships as three front ends over one core:
 | **Solana Agent Kit plugin** (`createQuoteGuardPlugin`) with a `guardedTrade` method that wraps the kit's own `trade` | Agent Kit agents |
 | **CLI** (`quoteguard check ...`) and a TypeScript library | scripts, CI, humans |
 
+**Demo video (1:52):** https://github.com/GBMRAFLI/quoteguard-solana/releases/download/v1.0.0/quoteguard-demo.mp4 (release page: https://github.com/GBMRAFLI/quoteguard-solana/releases/tag/v1.0.0)
+
 ![ALLOW](docs/01-allow.png)
 ![BLOCK](docs/02-block.png)
 
@@ -21,7 +23,7 @@ It ships as three front ends over one core:
 ## Quick start (no API key needed)
 
 ```bash
-git clone <this repo> && cd quoteguard-solana
+git clone https://github.com/GBMRAFLI/quoteguard-solana && cd quoteguard-solana
 npm install && npm run build
 node dist/cli.js check --in SOL --out USDC --amount 10
 node dist/cli.js check --in SOL --out BONK --amount 50000      # BLOCK: price impact and gap
